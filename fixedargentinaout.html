@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argentina Out — Firma la Petición para Sacar a Argentina del Mundial 2026</title>
+  <meta name="description" content="Firma la petición para sacar a Argentina del Mundial FIFA 2026. Únete al movimiento.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://platform.twitter.com/widgets.js" async></script>
+  <style>
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-muted: #7f1d1d;
+      --blue: #038cfc;
+      --bg: #000;
+      --surface: #0a0a0a;
+      --border: #262626;
+      --text: #fff;
+      --text-muted: #737373;
+      --text-faint: #404040;
+      --radius: 6px;
+      --max-w: 448px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { height: 100%; }
+
+    body {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .accent-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--red);
+      z-index: 100;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1rem;
+      padding-top: calc(2.5rem + 4px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+    }
+
+    .lang-selector {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .lang-toggle:hover { background: #141414; }
+
+    .lang-toggle svg {
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .lang-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+    .lang-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      z-index: 50;
+      width: 192px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(0,0,0,.5);
+      overflow: hidden;
+    }
+
+    .lang-dropdown.open { display: block; }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.625rem 0.75rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .lang-option:hover { background: #141414; color: var(--text); }
+    .lang-option[aria-selected="true"] {
+      background: var(--red);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .card {
+      border-radius: 0;
+      background: var(--bg);
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,.4);
+    }
+
+    .card-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface);
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      padding: 0.25rem 1rem;
+      background: var(--red);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border-radius: var(--radius);
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .petition-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .petition-title span { color: var(--red); }
+
+    .petition-desc {
+      margin-top: 1rem;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .counter-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .counter-main { min-width: 0; }
+
+    .counter-number {
+      font-size: clamp(2.5rem, 10vw, 3.75rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .counter-label {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .counter-goal {
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .goal-current {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #d4d4d4;
+      line-height: 1;
+    }
+
+    .goal-prev {
+      position: relative;
+      display: inline-block;
+      margin-top: 0.25rem;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .goal-prev::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      width: 100%;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .progress-track {
+      margin-top: 0.75rem;
+      height: 8px;
+      border-radius: 99px;
+      background: #262626;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--red);
+      min-width: 4px;
+      transition: width 0.5s ease;
+    }
+
+    .progress-label {
+      margin-top: 0.25rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .skeleton {
+      display: inline-block;
+      height: 1em;
+      width: 8rem;
+      border-radius: 4px;
+      background: rgba(255,255,255,.08);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    .btn-group { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .btn {
+      width: 100%;
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      font-size: 1.125rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s, transform 0.1s, opacity 0.15s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { cursor: default; }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--text);
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--red-dark); }
+    .btn-primary:disabled { background: var(--red-muted); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+    }
+
+    .btn-secondary:hover { background: rgba(3,140,252,.08); }
+
+    .btn-spinner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.25);
+      border-top-color: #fff;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .x-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid #1a1a1a;
+      border-radius: var(--radius);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .x-link:hover { background: #111; }
+    .x-link:active { transform: scale(0.98); }
+    .x-link svg { flex-shrink: 0; }
+
+    .polymarket-wrap {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .polymarket-wrap iframe {
+      width: 100%;
+      max-width: 500px;
+      border: none;
+    }
+
+    .reasons { margin-top: 2.5rem; }
+
+    .reasons-title {
+      font-size: 1.875rem;
+      font-weight: 900;
+      margin-bottom: 2rem;
+    }
+
+    .reasons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .reason-item {}
+
+    .reason-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .reason-number {
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .reason-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--red);
+      line-height: 1.3;
+    }
+
+    .tweet-skeleton {
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1rem;
+    }
+
+    .tweet-skeleton-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .skel-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      flex-shrink: 0;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    .skel-line {
+      height: 10px;
+      border-radius: 4px;
+      background: #1a1a1a;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    .skel-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+
+    footer {
+      background: var(--bg);
+      border-top: 1px solid #0d0d0d;
+      padding: 2rem 1rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-brand { text-align: center; }
+
+    .footer-brand strong {
+      font-size: 1.125rem;
+      font-weight: 900;
+    }
+
+    .footer-brand strong em {
+      font-style: normal;
+      color: var(--red);
+    }
+
+    .footer-brand p {
+      margin-top: 0.25rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .footer-x {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.15s;
+    }
+
+    .footer-x:hover { color: var(--text); }
+    .footer-x svg { fill: currentColor; }
+
+    .footer-legal { text-align: center; }
+
+    .footer-legal p {
+      font-size: 0.7rem;
+      color: var(--text-faint);
+      line-height: 1.5;
+    }
+
+    .footer-legal p + p { margin-top: 0.375rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1rem;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 99px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      box-shadow: 0 8px 24px rgba(0,0,0,.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .toast.visible { opacity: 1; }
+
+    .toast svg { color: #22c55e; flex-shrink: 0; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up { animation: fade-up 0.25s ease-out both; }
+
+    @media (max-width: 480px) {
+      .card-body { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="accent-bar" role="presentation"></div>
+
+<main>
+  <div class="container">
+
+    <div class="lang-selector" id="lang-selector">
+      <button class="lang-toggle" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
+        <span id="lang-flag" aria-hidden="true">🇪🇸</span>
+        <span id="lang-label">Español</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="lang-dropdown" id="lang-dropdown" role="listbox">
+        <button class="lang-option" data-lang="en" role="option" aria-selected="false">🇬🇧 <span>English</span></button>
+        <button class="lang-option" data-lang="pt" role="option" aria-selected="false">🇧🇷 <span>Português</span></button>
+        <button class="lang-option" data-lang="es" role="option" aria-selected="true">🇪🇸 <span>Español</span></button>
+        <button class="lang-option" data-lang="fr" role="option" aria-selected="false">🇫🇷 <span>Français</span></button>
+        <button class="lang-option" data-lang="tr" role="option" aria-selected="false">🇹🇷 <span>Türkçe</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image">
+        <img src="./imaged.jpg" alt="Argentina en el Mundial FIFA 2026" loading="eager">
+        <span class="card-badge" id="card-badge">¡ARGENTINA FUERA!</span>
+      </div>
+
+      <div class="card-body">
+        <div>
+          <h1 class="petition-title" id="petition-title">
+            Expulsen a <span>Argentina</span>
+          </h1>
+          <p class="petition-desc" id="petition-desc">
+            Es obvio que la FIFA y los árbitros están a favor de Lionel Messi y Argentina. ¿Para qué debería competir el resto del mundo si el ganador ya está decidido? Expulsen a Argentina del Mundial y denle una oportunidad justa a los demás.
+          </p>
+        </div>
+
+        <div class="counter-section">
+          <div class="counter-row">
+            <div class="counter-main">
+              <div class="counter-number" id="counter-number">
+                <span class="skeleton"></span>
+              </div>
+              <span class="counter-label" id="counter-label">firmaron</span>
+            </div>
+            <div class="counter-goal">
+              <span class="goal-current">2,000,000</span>
+              <span class="goal-prev">1,000,000</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+          <p class="progress-label" id="progress-label">0% de la meta</p>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="sign-btn" type="button">
+            <span id="sign-btn-label">Firmar la Petición</span>
+          </button>
+          <button class="btn btn-secondary" id="share-btn" type="button">
+            Compartir
+          </button>
+        </div>
+
+        <a class="x-link" href="https://x.com/argentinaoutt" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>@argentinaoutt</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="polymarket-wrap">
+      <iframe
+        title="¿Ganará Argentina el Mundial FIFA 2026?"
+        src="https://embed.polymarket.com/market?event=world-cup-winner&rotate=true&creator=theweekday&height=300"
+        height="300"
+        loading="lazy"
+      ></iframe>
+    </div>
+
+    <section class="reasons" aria-labelledby="reasons-heading">
+      <h2 class="reasons-title" id="reasons-heading">¿Por Qué?</h2>
+      <div class="reasons-list" id="reasons-list"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>Argentina <em>Out</em></strong>
+      <p>Firma la Petición</p>
+    </div>
+    <a class="footer-x" href="https://x.com/argentinaoutt" target="_blank" rel="noopener noreferrer">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+      @argentinaoutt
+    </a>
+    <div class="footer-legal">
+      <p>Este sitio no está afiliado con la FIFA, ninguna asociación nacional de fútbol, ni ningún jugador mencionado.</p>
+      <p>© 2026 ArgentinaOut. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+    <path d="M20 6 9 17l-5-5"/>
+  </svg>
+  <span id="toast-message">¡Enlace copiado!</span>
+</div>
+
+<script>
+const i18n = {
+  es: {
+    flag: '🇪🇸', label: 'Español',
+    badge: '¡ARGENTINA FUERA!',
+    title: 'Expulsen a <span>Argentina</span>',
+    desc: 'Es obvio que la FIFA y los árbitros están a favor de Lionel Messi y Argentina. ¿Para qué debería competir el resto del mundo si el ganador ya está decidido? Expulsen a Argentina del Mundial y denle una oportunidad justa a los demás.',
+    signed: 'firmaron', ofGoal: 'de la meta',
+    signBtn: 'Firmar la Petición', signing: 'Firmando...', signed_done: '✓ Firmado — ¡gracias!',
+    share: 'Compartir', copied: '¡Enlace copiado!',
+    reasonsTitle: '¿Por Qué?',
+    reasons: [
+      { title: 'Su partido contra Egipto fue obviamente amañado.', tweetId: '2074581485890277399' },
+      { title: 'Esto no puede ser una coincidencia', tweetId: '2074637084732657758' },
+      { title: 'Demasiados penales', tweetId: '2074898663483027760' },
+      { title: 'Sus faltas descaradas fueron ignoradas', tweetId: '2074545392750928121' },
+      { title: 'Los hinchas argentinos son racistas', tweetId: '2073503108068741242' },
+      { title: 'Otro ejemplo de racismo', tweetId: '2074563069607342313' },
+      { title: 'Y otro más', tweetId: '2074560228968808678' },
+      { title: 'Los árbitros están claramente sesgados a favor de Messi y Argentina', tweetId: '2074554278027698182' },
+      { title: 'Las reglas no se aplican a ellos', tweetId: '2074814172051972250' },
+      { title: 'Incluso el FBI los está investigando', tweetId: '2074801579719287110' },
+    ],
+  },
+  en: {
+    flag: '🇬🇧', label: 'English',
+    badge: 'ARGENTINA OUT!',
+    title: 'Kick <span>Argentina Out</span>',
+    desc: 'It is obvious that FIFA and the referees are biased toward Lionel Messi and Argentina. Why should the rest of the world compete when the winner has already been decided? Kick Argentina out of the World Cup and give everyone else a fair chance.',
+    signed: 'signed', ofGoal: 'of goal',
+    signBtn: 'Sign the Petition', signing: 'Signing...', signed_done: '✓ Signed — thank you!',
+    share: 'Share', copied: 'Link copied!',
+    reasonsTitle: 'Reasons Why?',
+    reasons: [
+      { title: 'The Game Against Egypt was obviously Rigged', tweetId: '2074581485890277399' },
+      { title: "This can't be a coincidence", tweetId: '2074637084732657758' },
+      { title: 'Too Many Penalties', tweetId: '2074898663483027760' },
+      { title: 'Their blatant fouls ignored', tweetId: '2074545392750928121' },
+      { title: 'Argentinian fans are racist', tweetId: '2073503108068741242' },
+      { title: 'Another Example of racism', tweetId: '2074563069607342313' },
+      { title: 'And Another one', tweetId: '2074560228968808678' },
+      { title: 'Referees blatantly biased towards Messi & Argentina.', tweetId: '2074554278027698182' },
+      { title: "The rules don't apply to them.", tweetId: '2074814172051972250' },
+      { title: 'Even the FBI is investigating them', tweetId: '2074801579719287110' },
+    ],
+  },
+  pt: {
+    flag: '🇧🇷', label: 'Português',
+    badge: 'ARGENTINA FORA!',
+    title: 'Expulsem a <span>Argentina</span>',
+    desc: 'É óbvio que a FIFA e os árbitros estão favorecendo Lionel Messi e a Argentina. Por que o resto do mundo deveria competir se o vencedor já está definido? Expulsem a Argentina da Copa do Mundo e deem uma chance justa para todo mundo.',
+    signed: 'assinaram', ofGoal: 'da meta',
+    signBtn: 'Assinar a Petição', signing: 'Assinando...', signed_done: '✓ Assinado — obrigado!',
+    share: 'Compartilhar', copied: 'Link copiado!',
+    reasonsTitle: 'Por Que?',
+    reasons: [
+      { title: 'O jogo deles contra o Egito foi claramente manipulado.', tweetId: '2074581485890277399' },
+      { title: 'Isso não pode ser coincidência.', tweetId: '2074637084732657758' },
+      { title: 'Penalidades demais', tweetId: '2074898663483027760' },
+      { title: 'As faltas escandalosas deles foram ignoradas', tweetId: '2074545392750928121' },
+      { title: 'Os torcedores argentinos são racistas', tweetId: '2073503108068741242' },
+      { title: 'Mais um exemplo de racismo', tweetId: '2074563069607342313' },
+      { title: 'E mais um', tweetId: '2074560228968808678' },
+      { title: 'Os árbitros estão claramente favorecendo Messi e a Argentina', tweetId: '2074554278027698182' },
+      { title: 'As regras não se aplicam a eles', tweetId: '2074814172051972250' },
+      { title: 'Até o FBI está investigando eles', tweetId: '2074801579719287110' },
+    ],
+  },
+  fr: {
+    flag: '🇫🇷', label: 'Français',
+    badge: 'ARGENTINE DEHORS !',
+    title: "Expulsez <span>l'Argentine</span>",
+    desc: "Il est clair que la FIFA et les arbitres favorisent Lionel Messi et l'Argentine. Pourquoi le reste du monde devrait-il encore jouer si le vainqueur est déjà connu ? Excluez l'Argentine de la Coupe du Monde et donnez une chance équitable à tous les autres.",
+    signed: 'ont signé', ofGoal: "de l'objectif",
+    signBtn: 'Signer la Pétition', signing: 'Signature en cours...', signed_done: '✓ Signé — merci !',
+    share: 'Partager', copied: 'Lien copié !',
+    reasonsTitle: 'Pourquoi ?',
+    reasons: [
+      { title: "Leur match contre l'Égypte était clairement truqué.", tweetId: '2074581485890277399' },
+      { title: 'Ça ne peut pas être une coïncidence', tweetId: '2074637084732657758' },
+      { title: 'Trop de penalties', tweetId: '2074898663483027760' },
+      { title: 'Leurs fautes flagrantes ont été ignorées', tweetId: '2074545392750928121' },
+      { title: 'Les supporters argentins sont racistes', tweetId: '2073503108068741242' },
+      { title: 'Un autre exemple de racisme', tweetId: '2074563069607342313' },
+      { title: 'Et encore un autre', tweetId: '2074560228968808678' },
+      { title: "Les arbitres sont ouvertement biaisés en faveur de Messi et de l'Argentine", tweetId: '2074554278027698182' },
+      { title: "Les règles ne s'appliquent pas à eux", tweetId: '2074814172051972250' },
+      { title: 'Même le FBI les enquête', tweetId: '2074801579719287110' },
+    ],
+  },
+  tr: {
+    flag: '🇹🇷', label: 'Türkçe',
+    badge: 'ARJANTİN DIŞARI!',
+    title: "<span>Arjantin'i Atın</span>",
+    desc: "FIFA ve hakemlerin Lionel Messi ile Arjantin'i açıkça kayırdığı ortada. Kazanan zaten belli olmuşken dünyanın geri kalanı neden yarışsın ki? Arjantin'i Dünya Kupası'ndan atın ve diğerlerine adil bir şans verin.",
+    signed: 'imzaladı', ofGoal: 'hedefe',
+    signBtn: 'Dilekçeyi İmzala', signing: 'İmzalanıyor...', signed_done: '✓ İmzalandı — teşekkürler!',
+    share: 'Paylaş', copied: 'Bağlantı kopyalandı!',
+    reasonsTitle: 'Neden?',
+    reasons: [
+      { title: "Mısır'a karşı oynadıkları maç açıkça ayarlanmıştı.", tweetId: '2074581485890277399' },
+      { title: 'Bu tesadüf olamaz', tweetId: '2074637084732657758' },
+      { title: 'Çok fazla penaltı', tweetId: '2074898663483027760' },
+      { title: 'Açıkça yapılan faulleri görmezden geliniyor', tweetId: '2074545392750928121' },
+      { title: 'Arjantinli taraftarlar ırkçı', tweetId: '2073503108068741242' },
+      { title: 'Irkçılığın bir başka örneği', tweetId: '2074563069607342313' },
+      { title: 'Bir tane daha', tweetId: '2074560228968808678' },
+      { title: 'Hakemler açıkça Messi ve Arjantin lehine taraf tutuyor.', tweetId: '2074554278027698182' },
+      { title: 'Kurallar onlar için geçerli değil', tweetId: '2074814172051972250' },
+      { title: 'FBI bile onları soruşturuyor', tweetId: '2074801579719287110' },
+    ],
+  },
+};
+
+const petition = (() => {
+  const GOAL = 2_000_000;
+  const BASE = 847_321;
+
+  let lang = 'es';
+  let count = null;
+  let signed = false;
+
+  try { signed = localStorage.getItem('petition_signed') === 'true'; } catch (_) {}
+
+  function formatCount(n) {
+    return n.toLocaleString('en-US');
+  }
+
+  function updateCounter() {
+    const pct = Math.min(100, (count / GOAL) * 100);
+    const pctStr = pct < 1 ? pct.toFixed(1) + '%' : Math.round(pct) + '%';
+
+    document.getElementById('counter-number').textContent = formatCount(count);
+    document.getElementById('progress-fill').style.width = `max(${pct}%, 0.25rem)`;
+    document.getElementById('progress-label').textContent = `${pctStr} ${i18n[lang].ofGoal}`;
+  }
+
+  function startCounter() {
+    count = BASE + Math.floor(Math.random() * 10_000);
+    updateCounter();
+    setInterval(() => {
+      count += Math.floor(Math.random() * 6) + 1;
+      updateCounter();
+    }, 3000);
+  }
+
+  function renderReasons() {
+    const list = document.getElementById('reasons-list');
+    list.innerHTML = '';
+
+    i18n[lang].reasons.forEach((reason, i) => {
+      const article = document.createElement('article');
+      article.className = 'reason-item fade-up';
+      article.style.animationDelay = `${i * 30}ms`;
+      article.innerHTML = `
+        <div class="reason-header">
+          <span class="reason-number">${i + 1}.</span>
+          <h3 class="reason-title">${reason.title}</h3>
+        </div>
+        <div class="tweet-skeleton" id="tweet-skel-${i}">
+          <div class="tweet-skeleton-header">
+            <div class="skel-avatar"></div>
+            <div class="skel-lines">
+              <div class="skel-line" style="width:55%"></div>
+              <div class="skel-line" style="width:40%"></div>
+            </div>
+          </div>
+          <div class="skel-lines" style="gap:8px">
+            <div class="skel-line" style="width:100%"></div>
+            <div class="skel-line" style="width:82%"></div>
+            <div class="skel-line" style="width:60%"></div>
+          </div>
+        </div>
+        <div id="tweet-${i}"></div>
+      `;
+      list.appendChild(article);
+      loadTweet(reason.tweetId, i);
+    });
+  }
+
+  function loadTweet(tweetId, index) {
+    const container = document.getElementById(`tweet-${index}`);
+    const skeleton = document.getElementById(`tweet-skel-${index}`);
+
+    function tryEmbed() {
+      if (!window.twttr?.widgets) { setTimeout(tryEmbed, 300); return; }
+      window.twttr.widgets.createTweet(tweetId, container, {
+        theme: 'dark',
+        conversation: 'none',
+        align: 'center',
+        dnt: true,
+      }).then(el => {
+        if (el && skeleton) skeleton.style.display = 'none';
+      });
+    }
+
+    tryEmbed();
+  }
+
+  function applyLang(code) {
+    lang = code;
+    const t = i18n[code];
+
+    document.documentElement.lang = code;
+    document.getElementById('lang-flag').textContent = t.flag;
+    document.getElementById('lang-label').textContent = t.label;
+    document.getElementById('card-badge').textContent = t.badge;
+    document.getElementById('petition-title').innerHTML = t.title;
+    document.getElementById('petition-desc').textContent = t.desc;
+    document.getElementById('counter-label').textContent = t.signed;
+    document.getElementById('share-btn').textContent = t.share;
+    document.getElementById('reasons-heading').textContent = t.reasonsTitle;
+
+    document.querySelectorAll('.lang-option').forEach(btn => {
+      const selected = btn.dataset.lang === code;
+      btn.setAttribute('aria-selected', String(selected));
+    });
+
+    if (!signed) {
+      document.getElementById('sign-btn-label').textContent = t.signBtn;
+    }
+
+    if (count !== null) updateCounter();
+    renderReasons();
+  }
+
+  async function sign() {
+    if (signed) return;
+
+    const btn = document.getElementById('sign-btn');
+    const label = document.getElementById('sign-btn-label');
+    const t = i18n[lang];
+
+    btn.disabled = true;
+    label.innerHTML = `<span class="btn-spinner"><span class="spinner"></span>${t.signing}</span>`;
+
+    await new Promise(r => setTimeout(r, 1400));
+
+    count++;
+    signed = true;
+    try { localStorage.setItem('petition_signed', 'true'); } catch (_) {}
+
+    label.textContent = t.signed_done;
+    updateCounter();
+  }
+
+  let toastTimer = null;
+
+  async function share() {
+    try {
+      if (navigator.share) {
+        await navigator.share({ url: location.href });
+        return;
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(location.href);
+      } else {
+        const ta = Object.assign(document.createElement('textarea'), {
+          value: location.href,
+          style: 'position:fixed;opacity:0',
+        });
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    } catch (_) {}
+
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-message').textContent = i18n[lang].copied;
+    toast.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('visible'), 2500);
+  }
+
+  function initLangDropdown() {
+    const toggle = document.getElementById('lang-toggle');
+    const dropdown = document.getElementById('lang-dropdown');
+
+    toggle.addEventListener('click', () => {
+      const open = dropdown.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    dropdown.addEventListener('click', e => {
+      const btn = e.target.closest('.lang-option');
+      if (!btn) return;
+      applyLang(btn.dataset.lang);
+      dropdown.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+
+    document.addEventListener('click', e => {
+      if (!document.getElementById('lang-selector').contains(e.target)) {
+        dropdown.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  function init() {
+    initLangDropdown();
+    document.getElementById('sign-btn').addEventListener('click', sign);
+    document.getElementById('share-btn').addEventListener('click', share);
+    startCounter();
+    renderReasons();
+  }
+
+  return { init };
+})();
+
+document.addEventListener('DOMContentLoaded', petition.init);
+</script>
+
+</body>
+</html>
